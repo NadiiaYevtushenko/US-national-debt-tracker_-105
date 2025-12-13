@@ -4270,6 +4270,7 @@ table tbody th {
 }
 
 .article-social {
+    width: auto !important;
     margin-bottom: 12px
 }
 
@@ -7601,6 +7602,7 @@ body:after {
 
 @media (min-width:768px) {
     .author-byline {
+        width: auto !important;
         border: 0;
         padding: 0;
         width: calc(100% - 300px);
@@ -7977,7 +7979,7 @@ body:after {
     }
 
     body {
-        min-width: 1024px
+        min-width: 0 !important;
     }
 
     .site-footer .inner,
@@ -8486,16 +8488,19 @@ body:after {
         position: relative
     }
 
-    .article-content-wrap:after {
-        content: "";
-        display: table;
-        clear: both
+    .article-content-wrap {
+        display: flex !important;
+        align-items: flex-start;
+        gap: 16px;
+        /* відповідає твоєму -16px у calc */
     }
 
     .article-content {
-        margin-bottom: 0;
-        float: left;
-        width: calc(100% - 300px - 16px)
+        float: none !important;
+        width: auto !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        /* критично: щоб текст не злітав */
     }
 
     .article-content:after {
